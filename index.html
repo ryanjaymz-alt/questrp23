@@ -1,0 +1,318 @@
+import React from "react";
+import { motion } from "framer-motion";
+
+// Quest RP Landing Page – Teal, Black, White theme
+// Tailwind CSS required. If you paste this into a Next.js / Vite React app with Tailwind,
+// it will render a modern landing page branded "Quest RP".
+
+const navItems = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Features", href: "#features" },
+  { label: "How to Join", href: "#join" },
+  { label: "Rules", href: "#rules" },
+];
+
+const features = [
+  {
+    title: "Serious Roleplay",
+    text: "Story-first, character-driven experiences with clear standards for quality scenes.",
+  },
+  {
+    title: "Balanced Economy",
+    text: "A tuned progression loop with legal and illegal paths, businesses, and player jobs.",
+  },
+  {
+    title: "Active Staff",
+    text: "Friendly, responsive moderation and regular server events to keep things fresh.",
+  },
+  {
+    title: "Optimized Performance",
+    text: "Low latency scripting and clean visual design for smooth sessions.",
+  },
+];
+
+const steps = [
+  { n: 1, title: "Join Discord", text: "Get whitelisting info and announcements.", cta: "discord.gg/questrp" },
+  { n: 2, title: "Read The Rules", text: "Understand expectations before you fly in." },
+  { n: 3, title: "Apply & Connect", text: "Submit your app then join the city and start your story." },
+];
+
+export default function QuestRPLanding() {
+  return (
+    <div className="min-h-screen bg-black text-white selection:bg-teal-400 selection:text-black">
+      {/* Top Bar */}
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-black/70 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 md:px-8">
+          <a href="#home" className="flex items-center gap-3">
+            <LogoMark className="h-8 w-8" />
+            <span className="text-xl font-bold tracking-tight">Quest RP</span>
+          </a>
+          <nav className="hidden gap-6 md:flex">
+            {navItems.map((it) => (
+              <a
+                key={it.label}
+                href={it.href}
+                className="text-sm text-white/80 transition hover:text-white"
+              >
+                {it.label}
+              </a>
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <a
+              href="https://discord.gg/questrp"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-2xl bg-teal-400 px-4 py-2 text-sm font-semibold text-black shadow hover:shadow-teal-400/30 active:translate-y-px"
+            >
+              Join Now
+            </a>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero */}
+      <section id="home" className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 -z-10">
+          <div className="absolute left-1/2 top-[-10%] h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-teal-500/20 blur-3xl" />
+          <div className="absolute right-[-10%] bottom-[-10%] h-[30rem] w-[30rem] rounded-full bg-white/5 blur-3xl" />
+        </div>
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 md:grid-cols-2 md:gap-16 md:px-8 md:py-28">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="space-y-6"
+          >
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">
+              <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-teal-400" />
+              Live • Whitelisted FiveM Server
+            </span>
+            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
+              Your story begins in <span className="text-teal-400">Quest RP</span>
+            </h1>
+            <p className="max-w-xl text-white/80">
+              A modern GTA V roleplay server built around narrative depth, community, and performance. Create your character, build your network, and choose your path.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="https://discord.gg/questrp"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-2xl bg-teal-400 px-6 py-3 font-semibold text-black shadow hover:shadow-teal-400/30 active:translate-y-px"
+              >
+                Get Whitelisted
+              </a>
+              <a
+                href="#about"
+                className="rounded-2xl border border-white/15 px-6 py-3 font-semibold text-white/90 hover:bg-white/5 active:translate-y-px"
+              >
+                Learn More
+              </a>
+            </div>
+            <div className="flex items-center gap-6 pt-4 text-sm text-white/60">
+              <span>Optimized performance</span>
+              <span>•</span>
+              <span>Active staff</span>
+              <span>•</span>
+              <span>Fresh content</span>
+            </div>
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="relative"
+          >
+            <div className="relative rounded-3xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent p-3 shadow-xl">
+              <div className="aspect-video w-full overflow-hidden rounded-2xl bg-black/60">
+                {/* Replace the placeholder below with a real screenshot or trailer embed */}
+                <PlaceholderImage label="Server Trailer / Screenshot" />
+              </div>
+              <div className="mt-3 grid grid-cols-3 gap-3">
+                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-white/5">
+                  <PlaceholderImage label="City Life" />
+                </div>
+                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-white/5">
+                  <PlaceholderImage label="Legal Jobs" />
+                </div>
+                <div className="aspect-[4/3] overflow-hidden rounded-xl bg-white/5">
+                  <PlaceholderImage label="Criminal Paths" />
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="border-t border-white/10 bg-white/5 py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <div className="grid items-start gap-10 md:grid-cols-2 md:gap-16">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">What is Quest RP?</h2>
+              <p className="mt-4 text-white/80">
+                Quest RP is a community-focused roleplay server emphasizing long-form storytelling and meaningful progression. Our systems aim to be intuitive yet deep, avoiding grind for grind's sake while keeping the city thriving.
+              </p>
+            </div>
+            <dl className="grid grid-cols-2 gap-6">
+              <Stat label="Peak Players" value="200+" />
+              <Stat label="Uptime" value="> 99%" />
+              <Stat label="Avg. Queue" value="Low" />
+              <Stat label="Ping" value="Stable" />
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section id="features" className="py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <h2 className="text-center text-3xl font-bold tracking-tight sm:text-4xl">
+            Built for immersive play
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-white/70">
+            Systems and support that help you focus on characters, scenes, and stories.
+          </p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((f) => (
+              <motion.div
+                key={f.title}
+                whileHover={{ y: -4 }}
+                className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow"
+              >
+                <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-teal-400/20">
+                  <span className="text-lg font-bold text-teal-300">★</span>
+                </div>
+                <h3 className="text-lg font-semibold">{f.title}</h3>
+                <p className="mt-2 text-sm text-white/70">{f.text}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How to Join */}
+      <section id="join" className="border-y border-white/10 bg-white/5 py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <div className="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">How to join</h2>
+              <p className="mt-3 text-white/80">
+                Follow these quick steps and you’ll be writing your first scene in minutes.
+              </p>
+              <ol className="mt-6 space-y-4">
+                {steps.map((s) => (
+                  <li key={s.n} className="flex gap-4">
+                    <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal-400 text-sm font-bold text-black">
+                      {s.n}
+                    </div>
+                    <div>
+                      <p className="font-semibold">{s.title}</p>
+                      <p className="text-sm text-white/70">{s.text}</p>
+                      {s.cta && (
+                        <p className="mt-1 text-sm text-teal-300">{s.cta}</p>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  className="rounded-2xl bg-teal-400 px-5 py-3 font-semibold text-black shadow hover:shadow-teal-400/30"
+                  href="https://discord.gg/questrp"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Join Discord
+                </a>
+                <a className="rounded-2xl border border-white/15 px-5 py-3 font-semibold text-white/90 hover:bg-white/5" href="#">
+                  Whitelist Application
+                </a>
+              </div>
+            </div>
+            <div>
+              <div className="rounded-3xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent p-6">
+                <h3 className="text-xl font-semibold">Connection Info</h3>
+                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                  <Info label="Server Name" value="Quest RP" />
+                  <Info label="Framework" value="FiveM (GTA V)" />
+                  <Info label="Voice" value="pma-voice / TokoVOIP" />
+                  <Info label="Region" value="NA/EU" />
+                </div>
+                <div className="mt-6 rounded-2xl bg-black/60 p-4 text-sm text-white/80">
+                  <p>
+                    <span className="font-semibold text-teal-300">Direct Connect:</span> fivem://connect/your.ip.here:30120
+                  </p>
+                  <p className="mt-2">
+                    <span className="font-semibold text-teal-300">Cfx.re:</span> cfx.re/join/your-code
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Rules */}
+      <section id="rules" className="py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 md:px-8">
+          <div className="grid gap-10 md:grid-cols-2 md:gap-16">
+            <div>
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Community Rules</h2>
+              <p className="mt-3 text-white/80">A quick overview. Link to the full ruleset in Discord.</p>
+              <ul className="mt-6 space-y-3 text-sm text-white/80">
+                <li>• Respect everyone; no harassment or hate speech.</li>
+                <li>• No Fail RP, RDM/VDM, or powergaming.</li>
+                <li>• Value of life; fear RP in appropriate situations.</li>
+                <li>• Stream sniping, exploiting, and cheating are zero tolerance.</li>
+                <li>• Keep OOC to a minimum; use /ooc when necessary.</li>
+              </ul>
+            </div>
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
+              <h3 className="text-xl font-semibold">Server Values</h3>
+              <p className="mt-2 text-white/80">
+                We prize collaboration, creativity, and fair play. Staff facilitate stories, not just enforce rules.
+              </p>
+              <div className="mt-6 grid grid-cols-2 gap-4">
+                <Tag>Story Over Clout</Tag>
+                <Tag>Quality Scenes</Tag>
+                <Tag>Inclusive</Tag>
+                <Tag>Character Consequences</Tag>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative overflow-hidden border-t border-white/10 bg-gradient-to-br from-teal-500/20 via-transparent to-white/5 py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 text-center md:px-8">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Ready to start your quest?</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-white/80">
+            Join the Discord, read the rules, and submit your whitelist. We’ll see you in the city.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <a
+              className="rounded-2xl bg-teal-400 px-6 py-3 font-semibold text-black shadow hover:shadow-teal-400/30"
+              href="https://discord.gg/questrp"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join Discord
+            </a>
+            <a className="rounded-2xl border border-white/15 px-6 py-3 font-semibold text-white/90 hover:bg-white/5" href="#">
+              Apply Now
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-white/10 bg-black/80">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-4 py-10 md:flex-row md:px-8">
+          <div className="flex items-center gap-3">
+            <LogoMark className="h-7 w-7" />
+            <div>
+              <p className="font
